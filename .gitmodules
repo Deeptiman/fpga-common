@@ -1,0 +1,6 @@
+[submodule "deps/linux-on-litex-vexriscv"]
+	path = deps/linux-on-litex-vexriscv
+	url = https://github.com/Deeptiman/linux-on-litex-vexriscv
+[submodule "deps/litex-boards"]
+	path = deps/litex-boards
+	url = https://github.com/Deeptiman/litex-boards
