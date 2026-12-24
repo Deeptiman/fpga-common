@@ -24,6 +24,8 @@ FORGEHAMMER_BIN ?= ../forgehammer/target/rv32ima-unknown-linux-musl/release/forg
 ROOTFS_IMG      ?= $(LITEX_LINUX)/images/rootfs.cpio
 ROOTFS_TMP      ?= /tmp/litex_rootfs
 
+PROBE_MODE ?= dd # Probe mode: "dd" (Digital Discovery), "scope" (Oscilloscope: 3.3V-safe scope, 10x probe), or "none"
+
 ifeq ($(BOARD),nexys_a7_100t)
   TARGET_BOARD := nexys4ddr
 else ifeq ($(BOARD),nexys4ddr)
@@ -88,9 +90,10 @@ patch-dtb:
 	./scripts/patch_dtb.sh "$(DTB_PATH)" "$(SANDBOX_BASE)" "$(SANDBOX_SIZE)"
 
 build: venv link-rtl
-	source "$(VIVADO_SETTINGS)"
-	export XILINXD_LICENSE_FILE=/mnt/vivado/Xilinx/2026.2/Vivado/Xilinx.lic
-	export LM_LICENSE_FILE=$XILINXD_LICENSE_FILE
+	source "$(VIVADO_SETTINGS)" && \
+	export XILINXD_LICENSE_FILE=/mnt/vivado/Xilinx/2026.2/Vivado/Xilinx.lic && \
+	export LM_LICENSE_FILE="$$XILINXD_LICENSE_FILE" && \
+	export PROBE_MODE="$(PROBE_MODE)" && \
 	cd "$(LITEX_LINUX)" && $(CURDIR)/$(PYTHON) make.py --board="$(TARGET_BOARD)" --build
 
 load: venv link-rtl
