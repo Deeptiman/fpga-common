@@ -1,0 +1,30 @@
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+python*
+
+# LiteX bootstrap script (downloaded by `make setup`)
+litex_setup.py
+lite*
+migen*
+
+# LiteX / Vivado / gateware build artifacts
+deps/linux-on-litex-vexriscv/build/
+deps/linux-on-litex-vexriscv/images/
+deps/linux-on-litex-vexriscv/dram_sandbox.py
+vivado*.backup.*
+
+# Generated Device Tree temp files
+*.dts
+*.dtb
+
+# Temporary files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
